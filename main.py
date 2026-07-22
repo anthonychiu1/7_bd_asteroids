@@ -22,14 +22,17 @@ def main():
     dt = 0.0
 
     while True:
-        screen.fill("black")
-        player.draw(screen)
         log_state()
-
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+
+        player.update(dt)
+        screen.fill("black")
+        player.draw(screen)
         pygame.display.flip()
+
+        # limit fps to 60
         dt = clock.tick(60) / 1000
 
 
