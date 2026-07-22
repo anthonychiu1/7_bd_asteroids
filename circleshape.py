@@ -1,11 +1,19 @@
 import pygame
 
+from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
     containers: tuple[pygame.sprite.Group, ...]
 
-    def __init__(self, x: float, y: float, radius: float) -> None:
+    def __init__(
+        self,
+        x: float,
+        y: float,
+        radius: float,
+    ) -> None:
+
         # we will be using this later
         if hasattr(self, "containers"):
             super().__init__(*self.containers)
@@ -15,6 +23,8 @@ class CircleShape(pygame.sprite.Sprite):
         self.position: pygame.Vector2 = pygame.Vector2(x, y)
         self.velocity = pygame.Vector2(0, 0)
         self.radius = radius
+        self.image = pygame.Surface((radius * 2, radius * 2), pygame.SRCALPHA)
+        self.rect = self.image.get_rect(center=(x, y))
 
     def draw(self, screen: pygame.Surface) -> None:
         # must override
