@@ -219,3 +219,4 @@ __marimo__/
 
 #game_stats
 game_state.jsonl
+game_events.jsonl
